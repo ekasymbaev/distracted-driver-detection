@@ -1,0 +1,11 @@
+{
+    "training_fraction": 0.25,
+    "training_images": 3933,
+    "validation_images": 3603,
+    "accuracy": 0.9117402164862615,
+    "macro_f1": 0.9030389355245756,
+    "best_epoch": 9,
+    "epochs_completed": 14,
+    "training_seconds": 275.249058115005,
+    "source": "generalization_experiment"
+}

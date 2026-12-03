@@ -1,0 +1,105 @@
+{
+    "model": "ResNet18",
+    "pretrained_dataset": "ImageNet",
+    "fine_tuning": "all_layers",
+    "resolution": [
+        256,
+        192
+    ],
+    "split": "driver_based",
+    "seed": 42,
+    "subset_strategy": "nested_class_stratified",
+    "training_fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+    ],
+    "training_drivers": [
+        "p002",
+        "p015",
+        "p021",
+        "p022",
+        "p024",
+        "p035",
+        "p039",
+        "p041",
+        "p042",
+        "p049",
+        "p050",
+        "p051",
+        "p052",
+        "p056",
+        "p061",
+        "p064",
+        "p066",
+        "p081"
+    ],
+    "validation_drivers": [
+        "p014",
+        "p016",
+        "p047",
+        "p075"
+    ],
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "backbone_lr": 0.0001,
+    "classifier_lr": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 15,
+    "min_epochs": 7,
+    "patience": 5,
+    "min_delta": 0.0001,
+    "checkpoint_selection": "validation_macro_f1",
+    "training_transform": "Compose(\n    Resize(size=(192, 256), interpolation=bilinear, max_size=None, antialias=True)\n    RandomAffine(degrees=[-5.0, 5.0], translate=(0.04, 0.04), scale=(0.97, 1.03), interpolation=bilinear)\n    ColorJitter(brightness=(0.85, 1.15), contrast=(0.85, 1.15), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+    "validation_transform": "Compose(\n    Resize(size=(192, 256), interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+    "device": "cuda",
+    "torch_version": "2.14.1+cu132",
+    "full_data_result": "reused_original_experiment",
+    "results": [
+        {
+            "training_fraction": 0.25,
+            "training_images": 3933,
+            "validation_images": 3603,
+            "accuracy": 0.9117402164862615,
+            "macro_f1": 0.9030389355245756,
+            "best_epoch": 9,
+            "epochs_completed": 14,
+            "training_seconds": 275.249058115005,
+            "source": "generalization_experiment"
+        },
+        {
+            "training_fraction": 0.5,
+            "training_images": 7866,
+            "validation_images": 3603,
+            "accuracy": 0.9250624479600333,
+            "macro_f1": 0.9206987793843542,
+            "best_epoch": 8,
+            "epochs_completed": 13,
+            "training_seconds": 416.42094561799604,
+            "source": "generalization_experiment"
+        },
+        {
+            "training_fraction": 0.75,
+            "training_images": 11799,
+            "validation_images": 3603,
+            "accuracy": 0.9181237857341105,
+            "macro_f1": 0.9109149039547957,
+            "best_epoch": 14,
+            "epochs_completed": 15,
+            "training_seconds": 672.1900133689924,
+            "source": "generalization_experiment"
+        },
+        {
+            "training_fraction": 1.0,
+            "training_images": 15732,
+            "validation_images": 3603,
+            "accuracy": 0.8892589508742714,
+            "macro_f1": 0.8818722563886137,
+            "best_epoch": 5,
+            "epochs_completed": 12,
+            "training_seconds": 686.5677647539997,
+            "source": "original_full_finetuning"
+        }
+    ]
+}

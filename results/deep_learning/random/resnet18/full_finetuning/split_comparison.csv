@@ -1,0 +1,3 @@
+split,training_images,validation_images,shared_drivers,accuracy,macro_f1
+Driver-independent,15732,3603,0,0.8892589508742714,0.8818722563886137
+Random,15696,3364,26,0.995243757431629,0.995083451308585

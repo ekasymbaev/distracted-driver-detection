@@ -1,0 +1,96 @@
+{
+    "model": "HOG + Logistic Regression",
+    "resolution": "128x96",
+    "hog_features": 5940,
+    "split": "driver_based",
+    "random_seed": 42,
+    "subset_strategy": "nested_class_stratified",
+    "training_fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+    ],
+    "training_drivers": [
+        "p002",
+        "p015",
+        "p021",
+        "p022",
+        "p024",
+        "p035",
+        "p039",
+        "p041",
+        "p042",
+        "p049",
+        "p050",
+        "p051",
+        "p052",
+        "p056",
+        "p061",
+        "p064",
+        "p066",
+        "p081"
+    ],
+    "validation_drivers": [
+        "p014",
+        "p016",
+        "p047",
+        "p075"
+    ],
+    "validation_images": 3603,
+    "model_parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": null,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+    },
+    "scaler_parameters": {
+        "copy": true,
+        "with_mean": true,
+        "with_std": true
+    },
+    "results": [
+        {
+            "training_fraction": 0.25,
+            "training_images": 3933,
+            "validation_images": 3603,
+            "accuracy": 0.48792672772689427,
+            "macro_f1": 0.4570684277269662,
+            "training_seconds": 2.2585813390032854
+        },
+        {
+            "training_fraction": 0.5,
+            "training_images": 7866,
+            "validation_images": 3603,
+            "accuracy": 0.5059672495142936,
+            "macro_f1": 0.4803354360040396,
+            "training_seconds": 3.167836538996198
+        },
+        {
+            "training_fraction": 0.75,
+            "training_images": 11799,
+            "validation_images": 3603,
+            "accuracy": 0.4912572855953372,
+            "macro_f1": 0.47176138648123256,
+            "training_seconds": 3.465109605996986
+        },
+        {
+            "training_fraction": 1.0,
+            "training_images": 15732,
+            "validation_images": 3603,
+            "accuracy": 0.5170691090757702,
+            "macro_f1": 0.5056881770105773,
+            "training_seconds": 3.581330437998986
+        }
+    ]
+}
