@@ -1,0 +1,15 @@
+model,category,images,accuracy_pct,macro_f1_pct
+resnet18_dinov2_stage1_fusion,Deep learning,3089,94.561347,94.565286
+dinov2_independent_full,Deep learning,3089,94.172871,94.126830
+resnet18_de_ews,Deep learning,3089,91.291680,91.343319
+dinov2_partial_then_full,Deep learning,3089,90.547103,90.672520
+dinov2_partial_last2,Deep learning,3089,89.316931,89.294222
+resnet18_de_online,Deep learning,3089,89.252185,89.293537
+resnet18_de_matched_baseline,Deep learning,3089,86.370994,85.975306
+resnet18_ensemble_384x288_512x384_50_50,Deep learning,3089,86.338621,86.680699
+resnet18_de,Deep learning,3089,85.917773,85.622875
+resnet18_384x288,Deep learning,3089,85.302687,85.925384
+dinov2_frozen,Deep learning,3089,72.126902,72.899428
+HOG + Logistic Regression,Classical ML,3089,56.426028,54.953102
+scratch_cnn_v3,Deep learning,3089,52.994497,53.183181
+HOG + Linear SVM,Classical ML,3089,51.926190,53.012397
