@@ -1,0 +1,133 @@
+{
+    "experiment": "Image Corruption Robustness Analysis",
+    "dataset": "State Farm Distracted Driver Detection",
+    "split": "driver_independent_validation",
+    "validation_images": 3603,
+    "validation_drivers": [
+        "p014",
+        "p016",
+        "p047",
+        "p075"
+    ],
+    "number_of_classes": 10,
+    "random_seed": 42,
+    "models": {
+        "ResNet18": {
+            "checkpoint": "../models/deep_learning/driver_based/resnet18/full_finetuning/best_model.pt",
+            "resolution": [
+                256,
+                192
+            ],
+            "batch_size": 32,
+            "precision": "FP32",
+            "clean_metrics": {
+                "accuracy": 0.8892589508742714,
+                "macro_f1": 0.8818722563886137
+            }
+        },
+        "DINOv2": {
+            "checkpoint": "../results/deep_learning/driver_based/dinov2/independent_comparison/full/best_model.pt",
+            "resolution": [
+                336,
+                252
+            ],
+            "batch_size": 8,
+            "precision": "FP16 mixed precision",
+            "clean_metrics": {
+                "accuracy": 0.9525395503746877,
+                "macro_f1": 0.949839926253737
+            }
+        },
+        "ResNet18 + DINOv2": {
+            "checkpoint": "../results/deep_learning/driver_based/resnet18_dinov2_joint_fusion/stage1_full_model.pt",
+            "resnet_resolution": [
+                384,
+                288
+            ],
+            "dinov2_resolution": [
+                336,
+                252
+            ],
+            "batch_size": 32,
+            "precision": "BF16 mixed precision",
+            "clean_metrics": {
+                "accuracy": 0.9619761310019428,
+                "macro_f1": 0.9600216606058998
+            }
+        }
+    },
+    "corruptions": {
+        "reduced_brightness": [
+            0.75,
+            0.5,
+            0.25
+        ],
+        "increased_brightness": [
+            1.25,
+            1.5,
+            1.75
+        ],
+        "gaussian_blur_radius": [
+            1,
+            2,
+            3
+        ],
+        "gaussian_noise_std": [
+            0.02,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.3
+        ],
+        "downsampling_resolution": [
+            [
+                320,
+                240
+            ],
+            [
+                160,
+                120
+            ],
+            [
+                80,
+                60
+            ]
+        ]
+    },
+    "preprocessing": {
+        "corruption_stage": "before resizing and normalization",
+        "normalization_mean": [
+            0.485,
+            0.456,
+            0.406
+        ],
+        "normalization_std": [
+            0.229,
+            0.224,
+            0.225
+        ],
+        "downsampling_interpolation": "bilinear",
+        "noise_seed_strategy": "SEED + image_index",
+        "noise_pixel_range": [
+            0,
+            1
+        ]
+    },
+    "evaluation": {
+        "number_of_models": 3,
+        "corrupted_conditions_per_model": 18,
+        "total_evaluation_conditions": 57,
+        "additional_training": false,
+        "metrics": [
+            "accuracy",
+            "macro_f1"
+        ],
+        "aggregation": "equal weighting of corrupted conditions"
+    },
+    "environment": {
+        "pytorch": "2.14.1+cu132",
+        "device": "cuda",
+        "gpu": "NVIDIA GeForce RTX 4090"
+    }
+}
